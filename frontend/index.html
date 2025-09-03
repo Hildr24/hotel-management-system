@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Grand Palace - Iniciar Sesión</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <!-- Header -->
+    <header class="auth-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h1>Hotel Grand Palace</h1>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="auth-main">
+        <div class="auth-container">
+            <div class="auth-card">
+                <div class="auth-header-content">
+                    <i class="fas fa-user-circle auth-icon"></i>
+                    <h2>Iniciar Sesión</h2>
+                    <p>Bienvenido de vuelta al sistema de gestión hotelera</p>
+                </div>
+
+                <!-- Formulario de Login -->
+                <form id="loginForm" class="auth-form">
+                    <div class="form-group">
+                        <label for="email">
+                            <i class="fas fa-envelope"></i>
+                            Email
+                        </label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            required 
+                            placeholder="ejemplo@email.com"
+                            autocomplete="email"
+                        >
+                        <span class="error-message" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">
+                            <i class="fas fa-lock"></i>
+                            Contraseña
+                        </label>
+                        <div class="password-input-container">
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                required 
+                                placeholder="Ingresa tu contraseña"
+                                autocomplete="current-password"
+                            >
+                            <button type="button" class="toggle-password" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="error-message" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="remember" name="remember">
+                            <span class="checkmark"></span>
+                            Recordarme
+                        </label>
+                        <a href="#" class="forgot-password" id="forgotPasswordLink">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+
+                    <!-- Mensajes de alerta -->
+                    <div id="alertContainer"></div>
+
+                    <button type="submit" class="auth-button primary" id="loginButton">
+                        <i class="fas fa-sign-in-alt"></i>
+                        <span>Iniciar Sesión</span>
+                        <div class="spinner" id="loginSpinner"></div>
+                    </button>
+                </form>
+
+                <!-- Enlaces adicionales -->
+                <div class="auth-footer">
+                    <p>¿No tienes una cuenta? 
+                        <a href="register.html" class="auth-link">Regístrate aquí</a>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Modal de recuperación de contraseña -->
+            <div id="forgotPasswordModal" class="modal">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Recuperar Contraseña</h3>
+                        <button class="close-modal" id="closeForgotModal">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label for="forgotEmail">Email registrado</label>
+                            <input 
+                                type="email" 
+                                id="forgotEmail" 
+                                required 
+                                placeholder="Ingresa tu email"
+                            >
+                        </div>
+                        <button type="submit" class="auth-button primary">
+                            <i class="fas fa-paper-plane"></i>
+                            Enviar enlace de recuperación
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="auth-footer-main">
+        <div class="container">
+            <p>&copy; 2025 Hotel Grand Palace. Sistema de gestión hotelera profesional.</p>
+            <div class="footer-links">
+                <a href="#">Política de Privacidad</a>
+                <a href="#">Términos de Servicio</a>
+                <a href="#">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

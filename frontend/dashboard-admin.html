@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel de Administración - Hotel Grand Palace</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="dashboard-body">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-hotel"></i>
+                <h2>Grand Palace</h2>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <ul>
+                <li>
+                    <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#habitaciones" class="nav-link" data-section="habitaciones">
+                        <i class="fas fa-bed"></i>
+                        <span>Habitaciones</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#reservas" class="nav-link" data-section="reservas">
+                        <i class="fas fa-calendar-alt"></i>
+                        <span>Reservas</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#pagos" class="nav-link" data-section="pagos">
+                        <i class="fas fa-credit-card"></i>
+                        <span>Pagos</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="#estadisticas" class="nav-link" data-section="estadisticas">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Estadísticas</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-info">
+                <div class="user-avatar">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <div class="user-details">
+                    <span class="user-name" id="userName">Administrador</span>
+                    <span class="user-role">Admin</span>
+                </div>
+            </div>
+            <button class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <h1 class="page-title" id="pageTitle">Dashboard</h1>
+            </div>
+            <div class="top-bar-right">
+                <div class="notifications">
+                    <button class="notification-btn" id="notificationBtn">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="notificationBadge">3</span>
+                    </button>
+                </div>
+                <div class="datetime">
+                    <span id="currentDateTime"></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Sections -->
+        
+        <!-- Dashboard Section -->
+        <section id="dashboardSection" class="content-section active">
+            <div class="dashboard-grid">
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-bed"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalRooms">--</h3>
+                            <p>Total Habitaciones</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+2 este mes</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="availableRooms">--</h3>
+                            <p>Habitaciones Disponibles</p>
+                            <div class="stat-change neutral">
+                                <i class="fas fa-minus"></i>
+                                <span>Sin cambios</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="occupiedRooms">--</h3>
+                            <p>Habitaciones Ocupadas</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+5 hoy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="maintenanceRooms">--</h3>
+                            <p>En Mantenimiento</p>
+                            <div class="stat-change negative">
+                                <i class="fas fa-arrow-down"></i>
+                                <span>-1 esta semana</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="occupancyRate">--%</h3>
+                            <p>Tasa de Ocupación</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+12% vs mes anterior</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="monthlyIncome">$--</h3>
+                            <p>Ingresos del Mes</p>
+                            <div class="stat-change positive">
+                                <i class="fas fa-arrow-up"></i>
+                                <span>+18% vs mes anterior</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="charts-grid">
+                    <div class="chart-card">
+                        <h3>Ingresos Mensuales</h3>
+                        <canvas id="incomeChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Ocupación por Tipo de Habitación</h3>
+                        <canvas id="occupancyChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="activity-card">
+                    <div class="card-header">
+                        <h3>
+                            <i class="fas fa-clock"></i>
+                            Reservas Pendientes
+                        </h3>
+                        <button class="refresh-btn" id="refreshPendingReservations">
+                            <i class="fas fa-sync-alt"></i>
+                        </button>
+                    </div>
+                    <div class="card-content">
+                        <div id="pendingReservationsContainer">
+                            <div class="loading">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando reservas pendientes...
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Habitaciones Section -->
+        <section id="habitacionesSection" class="content-section">
+            <div class="section-header">
+                <h2>Gestión de Habitaciones</h2>
+                <button class="btn primary" id="addRoomBtn">
+                    <i class="fas fa-plus"></i>
+                    Agregar Habitación
+                </button>
+            </div>
+
+            <!-- Filtros -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <select id="roomTypeFilter">
+                        <option value="">Todos los tipos</option>
+                        <option value="individual">Individual</option>
+                        <option value="doble">Doble</option>
+                        <option value="matrimonial">Matrimonial</option>
+                        <option value="suite">Suite</option>
+                        <option value="familiar">Familiar</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <select id="roomStatusFilter">
+                        <option value="">Todos los estados</option>
+                        <option value="disponible">Disponible</option>
+                        <option value="ocupada">Ocupada</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="search" id="roomSearchInput" placeholder="Buscar por número...">
+                </div>
+            </div>
+
+            <!-- Lista de Habitaciones -->
+            <div class="rooms-grid" id="roomsGrid">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    Cargando habitaciones...
+                </div>
+            </div>
+        </section>
+
+        <!-- Reservas Section -->
+        <section id="reservasSection" class="content-section">
+            <div class="section-header">
+                <h2>Gestión de Reservas</h2>
+                <div class="header-actions">
+                    <button class="btn secondary" id="exportReservationsBtn">
+                        <i class="fas fa-download"></i>
+                        Exportar
+                    </button>
+                    <button class="btn primary" id="refreshReservationsBtn">
+                        <i class="fas fa-sync-alt"></i>
+                        Actualizar
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros de Reservas -->
+            <div class="filters-container">
+                <div class="filter-group">
+                    <select id="reservationStatusFilter">
+                        <option value="">Todos los estados</option>
+                        <option value="pendiente">Pendiente</option>
+                        <option value="confirmada">Confirmada</option>
+                        <option value="activa">Activa</option>
+                        <option value="completada">Completada</option>
+                        <option value="cancelada">Cancelada</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <input type="date" id="reservationDateFrom" placeholder="Fecha desde">
+                </div>
+                <div class="filter-group">
+                    <input type="date" id="reservationDateTo" placeholder="Fecha hasta">
+                </div>
+            </div>
+
+            <!-- Tabla de Reservas -->
+            <div class="table-container">
+                <table class="data-table" id="reservationsTable">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Cliente</th>
+                            <th>Habitación</th>
+                            <th>Fechas</th>
+                            <th>Huéspedes</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reservationsTableBody">
+                        <tr>
+                            <td colspan="8" class="loading-row">
+                                <i class="fas fa-spinner fa-spin"></i>
+                                Cargando reservas...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Pagos Section -->
+        <section id="pagosSection" class="content-section">
+            <div class="section-header">
+                <h2>Gestión de Pagos</h2>
+                <button class="btn primary" id="refreshPaymentsBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Actualizar
+                </button>
+            </div>
+            
+            <div class="payments-content">
+                <div class="table-container">
+                    <table class="data-table" id="paymentsTable">
+                        <thead>
+                            <tr>
+                                <th>ID Transacción</th>
+                                <th>Cliente</th>
+                                <th>Reserva</th>
+                                <th>Método</th>
+                                <th>Monto</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                            </tr>
+                        </thead>
+                        <tbody id="paymentsTableBody">
+                            <tr>
+                                <td colspan="7" class="loading-row">
+                                    <i class="fas fa-spinner fa-spin"></i>
+                                    Cargando pagos...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Estadísticas Section -->
+        <section id="estadisticasSection" class="content-section">
+            <div class="section-header">
+                <h2>Estadísticas y Reportes</h2>
+                <button class="btn primary" id="refreshStatsBtn">
+                    <i class="fas fa-sync-alt"></i>
+                    Actualizar
+                </button>
+            </div>
+            
+            <div class="stats-content">
+                <!-- Gráficos de estadísticas -->
+                <div class="stats-charts-grid">
+                    <div class="chart-card">
+                        <h3>Ingresos por Mes</h3>
+                        <canvas id="monthlyIncomeChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Habitaciones Más Reservadas</h3>
+                        <canvas id="topRoomsChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Métodos de Pago</h3>
+                        <canvas id="paymentMethodsChart"></canvas>
+                    </div>
+
+                    <div class="chart-card">
+                        <h3>Ocupación Diaria</h3>
+                        <canvas id="dailyOccupancyChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal para agregar/editar habitación -->
+    <div id="roomModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="roomModalTitle">Agregar Habitación</h3>
+                <button class="close-modal" id="closeRoomModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="roomForm" class="modal-form">
+                <input type="hidden" id="roomId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomNumber">Número de Habitación</label>
+                        <input type="text" id="roomNumber" name="numero" required placeholder="ej: 101">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType">Tipo</label>
+                        <select id="roomType" name="tipo" required>
+                            <option value="individual">Individual</option>
+                            <option value="doble">Doble</option>
+                            <option value="matrimonial">Matrimonial</option>
+                            <option value="suite">Suite</option>
+                            <option value="familiar">Familiar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="roomPrice">Precio por Noche</label>
+                        <input type="number" id="roomPrice" name="precio" required placeholder="120000" step="1000">
+                    </div>
+                    <div class="form-group">
+                        <label for="roomCapacity">Capacidad</label>
+                        <input type="number" id="roomCapacity" name="capacidad" required placeholder="2" min="1" max="10">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="roomDescription">Descripción</label>
+                    <textarea id="roomDescription" name="descripcion" rows="3" placeholder="Descripción de la habitación..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="roomAmenities">Amenidades</label>
+                    <input type="text" id="roomAmenities" name="amenidades" placeholder="WiFi,TV,Aire acondicionado,Baño privado">
+                    <small>Separar con comas</small>
+                </div>
+                <div class="form-group">
+                    <label for="roomStatus">Estado</label>
+                    <select id="roomStatus" name="estado">
+                        <option value="disponible">Disponible</option>
+                        <option value="ocupada">Ocupada</option>
+                        <option value="mantenimiento">Mantenimiento</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn secondary" id="cancelRoomForm">Cancelar</button>
+                    <button type="submit" class="btn primary">
+                        <i class="fas fa-save"></i>
+                        Guardar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/utils.js"></script>
+    <script src="js/dashboard-common.js"></script>
+    <script src="js/dashboard-admin.js"></script>
+</body>
+</html>
